@@ -1,0 +1,217 @@
+# Regular Expression → NFA → DFA (C Implementation)
+
+## Project Title
+Implementation of Regular Expression to NFA and DFA using C
+
+---
+
+## 📌 Project Description
+
+This project implements the complete pipeline:
+
+Regular Expression → ε-NFA (Thompson's Construction) → DFA (Subset Construction)
+
+It also generates Graphviz visualizations for both NFA and DFA.
+
+---
+
+## ✨ Features
+
+- Implicit concatenation handling
+- Infix to postfix conversion (Shunting-yard algorithm)
+- Thompson’s construction for ε-NFA
+- Subset construction for DFA
+- Console transition tables
+- Graphviz `.dot` file generation
+- PNG visualization support
+
+---
+
+## 📂 Project Structure
+
+
+main.c → Entry point (regex processing)
+nfa.h → NFA structures
+nfa.c → Thompson construction
+dfa.h → DFA declarations
+dfa.c → Subset construction
+regex.l → (Optional) LEX scanner
+README.md → Documentation
+
+
+---
+
+# 💻 Installation & Setup
+
+---
+
+# 🖥️ Windows Setup (MSYS2 Recommended)
+
+## Step 1: Install MSYS2
+
+Download from:
+https://www.msys2.org
+
+Install and open **MSYS2 UCRT64 Terminal**
+
+---
+
+## Step 2: Update Packages
+
+
+pacman -Syu
+
+
+Close terminal if prompted, reopen UCRT64, then:
+
+
+pacman -Su
+
+
+---
+
+## Step 3: Install GCC
+
+
+pacman -S mingw-w64-ucrt-x86_64-gcc
+
+
+---
+
+## Step 4: Install Graphviz (Optional but Recommended)
+
+
+pacman -S mingw-w64-ucrt-x86_64-graphviz
+
+
+---
+
+# 🐧 Linux (Ubuntu/Debian)
+
+
+sudo apt update
+sudo apt install build-essential graphviz
+
+
+---
+
+# 🍎 macOS (Homebrew Required)
+
+Install Homebrew first if not installed:
+
+https://brew.sh
+
+Then:
+
+
+brew install gcc graphviz
+
+
+---
+
+# 🔨 Build Instructions
+
+Navigate to project folder:
+
+Windows (MSYS2 example):
+
+cd /c/Users/YourName/Desktop/cc-project
+
+
+Linux/macOS:
+
+cd ~/Desktop/cc-project
+
+
+Compile:
+
+
+gcc main.c nfa.c dfa.c -o regex
+
+
+---
+
+# ▶️ Run Program
+
+Windows (MSYS2):
+
+./regex.exe
+
+
+Linux/macOS:
+
+./regex
+
+
+---
+
+# 🧪 Example Run
+
+Input:
+
+(a|b)*abb
+
+
+Output:
+- Postfix: `ab|*a.b.b.`
+- NFA transition table
+- DFA transition table
+- Files generated:
+  - `nfa.dot`
+  - `dfa.dot`
+
+---
+
+# 📊 Generate Visual Diagrams
+
+To generate PNG images:
+
+
+dot -Tpng nfa.dot -o nfa.png
+dot -Tpng dfa.dot -o dfa.png
+
+
+Images will appear in project folder.
+
+---
+
+# 🧠 Supported Regex Operators
+
+| Symbol | Meaning |
+|--------|----------|
+| a–z    | Input symbols |
+| |      | Union |
+| *      | Kleene star |
+| .      | Concatenation |
+| ()     | Grouping |
+
+---
+
+# ⚠️ Troubleshooting
+
+If `gcc` not found:
+- Ensure GCC is installed.
+- Make sure you are using MSYS2 UCRT64 terminal on Windows.
+
+If `dot` not found:
+- Install Graphviz.
+- Restart terminal after installation.
+
+If compilation fails:
+- Ensure all `.c` and `.h` files are in same directory.
+
+---
+
+# 📚 Theory Implemented
+
+- Shunting-yard algorithm
+- Thompson’s Construction
+- ε-closure computation
+- Subset Construction (Powerset Algorithm)
+
+---
+
+# 👨‍💻 Author
+
+Regular Expression → NFA → DFA Implementation  
+Compiler Construction Project

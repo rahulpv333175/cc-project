@@ -1,0 +1,11 @@
+# Build
+*.o
+*.exe
+*.out
+
+# Generated images (use `make viz` after running)
+*.png
+
+# Editor / OS
+.DS_Store
+Thumbs.db
